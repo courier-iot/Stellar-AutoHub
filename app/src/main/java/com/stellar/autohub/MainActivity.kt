@@ -82,7 +82,11 @@ class MainActivity : FragmentActivity() {
                             openKeys = { nav.navigate("keys") },
                             openSettings = { nav.navigate("settings") },
                             newProject = { nav.navigate("newProject") },
+                            openStatus = { nav.navigate("status") },
                         )
+                    }
+                    composable("status") {
+                        StatusScreen(onBack = { nav.popBackStack() }, openRun = { repo, run -> nav.navigate("run/$repo/$run") })
                     }
                     composable("newProject") {
                         NewProjectScreen(vm = vm, onBack = { vm.wizardPayload.value = null; nav.popBackStack() }, onCreated = { id -> nav.popBackStack(); nav.navigate("repo/$id") },

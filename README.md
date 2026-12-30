@@ -79,3 +79,10 @@ The secrets screen reads the workflows, lists every `secrets.NAME` they use, and
 - **New app wizard → "What goes in it?":** Android starter, Windows starter (Electron), your own zip or folder (uploaded as the first commit), or an empty repo.
 - **Electron workflow:** builds on `windows-latest` with electron-builder (or Electron Forge) and releases `vX.Y.Z` from `package.json` on `main`, with an installer and a portable `.exe`.
 - **Workflow health** can add the standard build workflow to repos that have none.
+
+## GitHub status (v2.3.0)
+
+- A button on the main screen shows how GitHub is doing: green, amber or red. Tap it for every part of GitHub, what is going on right now, and the last 7 days.
+- It also looks at **your own builds**. If one waits longer than 10 minutes for a machine, the button turns amber, also when GitHub's page says that all is well.
+- It reads the public page [githubstatus.com](https://www.githubstatus.com), only while the screen is open. Your sign-in is never sent there.
+- **New app** is now the big button at the bottom, and **Add repo** is at the top.

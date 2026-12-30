@@ -26,6 +26,7 @@ fun HomeScreen(
     openKeys: () -> Unit,
     openSettings: () -> Unit,
     newProject: () -> Unit = {},
+    openStatus: () -> Unit = {},
 ) {
     val app = AutoHubApp.instance
     val data by app.store.data.collectAsState()
@@ -38,12 +39,12 @@ fun HomeScreen(
     Screen(
         title = "Stellar AutoHub",
         actions = {
-            TextButton(onClick = newProject) { Text("+ New app") }
+            TextButton(onClick = addRepo) { Text("+ Add repo") }
             IconButton(onClick = openKeys) { Icon(Icons.Default.Lock, "Signing keys") }
             IconButton(onClick = openSettings) { Icon(Icons.Default.Settings, "Settings") }
         },
         floating = {
-            ExtendedFloatingActionButton(onClick = addRepo, icon = { Icon(Icons.Default.Add, null) }, text = { Text("Add repo") })
+            ExtendedFloatingActionButton(onClick = newProject, icon = { Icon(Icons.Default.Add, null) }, text = { Text("New app") })
         },
     ) { pad ->
         LazyColumn(
@@ -54,6 +55,7 @@ fun HomeScreen(
             item {
                 Text("Signed in as ${app.prefs.login.ifBlank { "GitHub user" }}", color = Stellar.Dim)
             }
+            item { StatusButton(openStatus) }
             if (!online) item { InfoBox("Offline. Reconnecting automatically; uploads can be queued meanwhile.", Stellar.Amber) }
             if (authProblem) item {
                 Panel(Modifier.clickable { reLogin() }, accent = Stellar.Red) {
@@ -89,7 +91,7 @@ fun HomeScreen(
                     Panel(accent = Stellar.Violet) {
                         Text("No repos yet", style = MaterialTheme.typography.titleMedium)
                         Spacer(Modifier.height(4.dp))
-                        Text("Add a repo, then upload a zip, files or a folder. AutoHub commits it, watches the build and grabs the APK.", color = Stellar.Dim)
+                        Text("Add a repo at the top, or make a new app. Then upload a zip, files or a folder. AutoHub commits it, watches the build and grabs the APK.", color = Stellar.Dim)
                     }
                 }
             }
